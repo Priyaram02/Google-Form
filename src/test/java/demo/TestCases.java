@@ -1,5 +1,8 @@
 package demo;
 import java.util.List;
+// import java.util.List;
+import java.util.Arrays;
+
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.By;
@@ -17,6 +20,8 @@ import java.util.logging.Level;
 import demo.wrappers.Wrappers;
 import java.time.Duration;
 import org.testng.Assert;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class TestCases {
     ChromeDriver driver;
@@ -53,91 +58,56 @@ public class TestCases {
         driver.manage().window().maximize();
     }
 
+
+
+
+
+
+
 @Test
 public void testCase01() throws InterruptedException{
 
-    WebDriverWait wait= new WebDriverWait(driver,Duration.ofSeconds(10));
-
+driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(6));
 
     driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
 
-    
+     Thread.sleep(2000);
 
-   try{wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("(//input[@class='whsOnd zHQkBf'])[1]")));
+    WebElement nameField=driver.findElement(By.xpath("(//input[@class='whsOnd zHQkBf'])[1]"));
 
-   } catch(Exception e){
-    System.out.println(e.getMessage());
-   }
-    driver.findElement(By.xpath("(//input[@class='whsOnd zHQkBf'])[1]")).sendKeys("Crio Learner");
+    Wrappers.enterText(driver,nameField,"Crio Learner");
 
+    System.out.println("NameFiled is filled with given name");
 
+    WebElement explanationfield= driver.findElement(By.xpath("//textarea[@class='KHxj8b tL9Q4c']"));
 
-    WebElement field2= driver.findElement(By.xpath("//textarea[@class='KHxj8b tL9Q4c']"));
+    Wrappers.enterText(driver,explanationfield,"I want to be the best QA Engineer!"+System.currentTimeMillis()/1000);
 
-    field2.sendKeys("I want to be the best QA Engineer!"+System.currentTimeMillis()/1000);
+    System.out.println("Explanation is field filled with given answer");
 
-    driver.findElement(By.xpath("//div[@id='i16']")).click();
-
-    List<WebElement> options=driver.findElements(By.className("eBFwI"));
-
-    for(int i=0; i<options.size(); i++){
-
-        if(!options.get(i).findElement(By.tagName("span")).getText().equals("Springboot")){
-            options.get(i).click();
-        }
-    }
-
-        driver.findElement(By.className("e2CuFe")).click();
-
-                // Thread.sleep(1000);
+    Wrappers.choosingExperience(driver,"6 - 10");
 
 
-        // List<WebElement> res=driver.findElements(By.xpath("(//div[@class='ry3kXd'])[1]//span"));
+    Wrappers.selectingSkills(driver,Arrays.asList("Java","TestNG","Selenium"));
 
+    Wrappers.respect(driver,"Ms");
 
-// WebDriverWait wait= new WebDriverWait(driver,Duration.ofSeconds(12));
-List<WebElement> res=null;
-try{res=wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//div[@class='OA0qNb ncFHed QXL7Te']//span")));
-}catch(Exception e){
-    System.out.println(e.getMessage());
-}
-for(int i=0; i<res.size(); i++){
+    Wrappers.selectDate(driver,5);
 
+    Wrappers.setTime(driver);
 
-  WebElement a1=wait.until(ExpectedConditions.visibilityOf(res.get(i)));
-    if(a1.getText().equals("Mr")){
-        a1.click();
-        break;
-    }
-}
-        // Thread.sleep(3000);
-    
+    Thread.sleep(3000);
 
- driver.findElement(By.xpath("//input[@type='date']")).sendKeys("02-04-2026");
+    driver.findElement(By.xpath("//span[contains(@class,'RveJvd') and text()='Submit']")).click();
 
- List<WebElement> time=driver.findElements(By.xpath("//input[@type='text' and @aria-label='Minute' or @aria-label='Hour']"));
+    System.out.println("Submit button is clicked");
 
+    WebElement successMsg=driver.findElement(By.className("vHW8K"));
 
-for(int i=0; i<time.size(); i++){
-    if(i==0){
-        time.get(0).sendKeys("07");
-    }else{
-        time.get(1).sendKeys("30");
-    }
-}
+    Assert.assertEquals(successMsg.getText(),"Thanks for your response, Automation Wizard!","Success message isn't displayed");
 
-wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[contains(@class,'RveJvd') and text()='Submit']"))).click();
-
-
-WebElement successMsg=wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("vHW8K")));
-
-Assert.assertEquals(successMsg.getText(),"Thanks for your response, Automation Wizard!","Success message isn't displayed");
-
-System.out.println(successMsg.getText());
-
-Thread.sleep(3000);
-
-
+    System.out.println("Form filled and submitted successfully");
+  
 }
 
 

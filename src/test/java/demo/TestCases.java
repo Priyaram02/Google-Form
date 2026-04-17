@@ -58,12 +58,6 @@ public class TestCases {
         driver.manage().window().maximize();
     }
 
-
-
-
-
-
-
 @Test
 public void testCase01() throws InterruptedException{
 
